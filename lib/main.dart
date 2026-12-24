@@ -58,7 +58,7 @@ class _FutureHumanState extends State<FutureHuman> {
     );
   }
 }
-}
+
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -90,7 +90,7 @@ class _DashboardState extends State<Dashboard> {
           
               ),
             ),
-          ),
+          
         ],
       ),
       body: SafeArea(
