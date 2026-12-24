@@ -4,18 +4,59 @@ void main() {
   runApp(const FutureHuman());
 }
 
-class FutureHuman extends StatelessWidget {
+(
+class FutureHuman extends StatefulWidget {
   const FutureHuman({super.key});
+
+  @override
+  State<FutureHuman> createState() => _FutureHumanState();
+}
+
+class _FutureHumanState extends State<FutureHuman> {
+  ThemeMode mode = ThemeMode.dark;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Future Human V1',
-      theme: ThemeData.dark(),
-      home: const Dashboard(),
+      theme: ThemeData.light(),
+      darkTheme: ThemeData.dark(),
+      themeMode: mode,
+      home: Stack(
+        children: [
+          const Dashboard(),
+          Positioned(
+            bottom: 20,
+            right: 20,
+            child: Material(
+              child: PopupMenuButton<ThemeMode>(
+                icon: const Icon(Icons.brightness_6),
+                onSelected: (value) {
+                  setState(() => mode = value);
+                },
+                itemBuilder: (context) => const [
+                  PopupMenuItem(
+                    value: ThemeMode.light,
+                    child: Text('Light Mode'),
+                  ),
+                  PopupMenuItem(
+  value: ThemeMode.dark,
+                    child: Text('Dark Mode'),
+                  ),
+                  PopupMenuItem(
+                    value: ThemeMode.system,
+                    child: Text('System Default'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
+}
 }
 
 class Dashboard extends StatefulWidget {
@@ -31,9 +72,9 @@ class _DashboardState extends State<Dashboard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF080E1C),
+      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF101B30),
+        backgroundColor: Theme.of(context).colorScheme.surface,
         title: const Text('Future Human V1'),
         actions: [
           TextButton(
@@ -44,8 +85,7 @@ class _DashboardState extends State<Dashboard> {
             },
             child: Text(
               malayalam ? 'English' : 'മലയാളം',
-              style: const TextStyle(
-                color: Colors.cyanAccent,
+              style: const TextStylent,
               ),
             ),
           ),
