@@ -86,7 +86,8 @@ class _DashboardState extends State<Dashboard> {
             },
             child: Text(
               malayalam ? 'English' : 'മലയാളം',
-              style: const TextStylent,
+              style: const TextStyle(),
+          
               ),
             ),
           ),
